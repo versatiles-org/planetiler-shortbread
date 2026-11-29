@@ -33,10 +33,7 @@ public class ShortbreadMain {
   }
 
   static void run(Arguments args) throws Exception {
-    String area = args.getString("area", "geofabrik area to download", "monaco");
-    String osmUrl = args.getString("osm_url", "OSM URL to download",
-      "planet".equals(area) ? "aws:latest" : ("geofabrik:" + area));
-
+    Path sourcesDir = Path.of("data", "sources");
     var planetiler = Planetiler.create(args)
       .setProfile(p -> new Shortbread(p.config()));
 
@@ -45,14 +42,13 @@ public class ShortbreadMain {
     // downloaded — when the locale-names experiment is enabled.
     if (ShortbreadOptions.from(args).has(Experiment.LOCALE_NAMES)) {
       planetiler.addShapefileSource(CountryLanguages.SOURCE,
-        Path.of("data", "sources", CountryLanguages.SOURCE + ".zip"),
+        sourcesDir.resolve(CountryLanguages.SOURCE + ".zip"),
         NATURAL_EARTH_BASE_URL + "10m/cultural/" + CountryLanguages.SOURCE + ".zip");
     }
 
     planetiler
-      .addOsmSource(Shortbread.OSM_SOURCE, Path.of("data", "sources", area + ".osm.pbf"), osmUrl)
-      .addParquetSource(Shortbread.OCEAN_SOURCE,
-        Path.of("data", "sources", "water_polygons.parquet"), OCEAN_URL);
+      .addParquetSource(Shortbread.OCEAN_SOURCE, sourcesDir.resolve("water_polygons.parquet"), OCEAN_URL)
+      .addOsmSourceForArea(Shortbread.OSM_SOURCE, sourcesDir, "monaco");
 
     planetiler.overwriteOutput(Path.of("data", "shortbread.mbtiles")).run();
   }

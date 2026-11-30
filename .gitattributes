@@ -3,8 +3,9 @@
 # fail only on windows-latest.
 * text=auto eol=lf
 
-# Keep the Maven wrapper script for Windows as CRLF, since cmd.exe needs it
-mvnw.cmd text eol=crlf
+# The Maven wrapper script for Windows needs CRLF for cmd.exe. Store it with CRLF instead of normalizing it: Dependabot
+# regenerates it with CRLF on every Maven bump, bypassing normalization, which otherwise shows as a 378-line diff.
+mvnw.cmd -text
 
 # Binary files that must never be line-ending normalized
 *.jar binary

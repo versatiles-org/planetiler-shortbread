@@ -50,6 +50,7 @@ public class ShortbreadMain {
       .addParquetSource(Shortbread.OCEAN_SOURCE, sourcesDir.resolve("water_polygons.parquet"), OCEAN_URL)
       .addOsmSourceForArea(Shortbread.OSM_SOURCE, sourcesDir, "monaco");
 
-    planetiler.overwriteOutput(Path.of("data", "shortbread.mbtiles")).run();
+    // the same default as Planetiler's other profiles, so their "open it in pmtiles.io" hint applies here too
+    planetiler.overwriteOutput(Path.of("data", "output.pmtiles")).run();
   }
 }

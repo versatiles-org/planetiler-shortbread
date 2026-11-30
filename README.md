@@ -42,14 +42,15 @@ These input sources are used and downloaded automatically if missing:
 - `ne_10m_admin_0_countries` — the [Natural Earth](https://www.naturalearthdata.com/) country polygons, a few MB, only
   when the `locale_names` [experiment](#experimental-features-beyond-the-spec) is enabled
 
-Output is written to `data/shortbread.mbtiles` by default.
+Output is written to `data/output.pmtiles` by default, as with Planetiler's other profiles; `--output` also takes
+`.mbtiles`.
 
 ## Command-line reference
 
 |                               Argument                               |                              Default                              |                                                                                                              Description                                                                                                              |
 |----------------------------------------------------------------------|-------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `--area`                                                             | `monaco`                                                          | Geofabrik extract to download as OSM input; `planet` downloads the latest planet file (`aws:latest`)                                                                                                                                  |
-| `--output`                                                           | `data/shortbread.mbtiles`                                         | output archive                                                                                                                                                                                                                        |
+| `--output`                                                           | `data/output.pmtiles`                                             | output archive                                                                                                                                                                                                                        |
 | `--shortbread_version`                                               | `1.0`                                                             | schema version, `1.0` or `1.1`; any other value fails at startup                                                                                                                                                                      |
 | `--name_languages`                                                   | `en,de`                                                           | IETF language codes emitted as `name_<code>`, or `extended` for the [extended list](#names) (combinable: `extended,eo`); with 1.0 only `en,de` is accepted                                                                            |
 | `--shortbread_experiments`                                           | `none`                                                            | `all`, `none`, or a comma-separated list of [experiment tokens](docs/extensions.md), case-insensitive; an unknown token fails at startup, the deprecated `building_heights` and `building_parts` enable `3d_buildings` with a warning |
